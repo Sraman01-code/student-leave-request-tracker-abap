@@ -1,0 +1,24 @@
+@EndUserText.label : 'Draft Database Table for ZSTUDENT_LEAVE_D'
+@AbapCatalog.enhancement.category : #EXTENSIBLE_ANY
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zstudent_leave_d {
+
+  key mandt          : mandt not null;
+  key requestid      : abap.char(10) not null;
+  studentid          : abap.char(10);
+  studentname        : abap.char(60);
+  leavetype          : abap.char(20);
+  fromdate           : abap.dats;
+  todate             : abap.dats;
+  reason             : abap.char(255);
+  status             : abap.char(10);
+  createdby          : abp_creation_user;
+  createdat          : abp_creation_tstmpl;
+  lastchangedby      : abp_lastchange_user;
+  lastchangedat      : abp_lastchange_tstmpl;
+  locallastchangedat : abp_locinst_lastchange_tstmpl;
+  "%admin"           : include sych_bdl_draft_admin_inc;
+
+}
